@@ -13,7 +13,7 @@ public class Instructor extends User implements Serializable {
     private List<String> coursesTaught;
 
     public Instructor(String userId, String username, String password, String email,
-                      String fullName, String instructorId, String department, String officeHours) {
+        String fullName, String instructorId, String department, String officeHours) {
         super(userId, username, password, email, fullName);
         this.instructorId = instructorId;
         this.department = department;
@@ -21,19 +21,46 @@ public class Instructor extends User implements Serializable {
         this.coursesTaught = new ArrayList<>();
     }
 
-    public String getInstructorId() { return instructorId; }
-    public void setInstructorId(String instructorId) { this.instructorId = instructorId; }
+    public String getInstructorId() {
+        return instructorId;
+    }
 
-    public String getDepartment() { return department; }
-    public void setDepartment(String department) { this.department = department; }
+    public void setInstructorId(String instructorId) {
+        if (instructorId != null && !instructorId.trim().isEmpty()) {
+            this.instructorId = instructorId;
+        }
+    }
 
-    public String getOfficeHours() { return officeHours; }
-    public void setOfficeHours(String officeHours) { this.officeHours = officeHours; }
+    public String getDepartment() {
+        return department;
+    }
 
-    public List<String> getCoursesTaught() { return new ArrayList<>(coursesTaught); }
+    public void setDepartment(String department) {
+        if (department != null && !department.trim().isEmpty()) {
+            this.department = department;
+        }
+    }
+
+    public String getOfficeHours() {
+        return officeHours;
+    }
+
+    public void setOfficeHours(String officeHours) {
+        if (officeHours != null && !officeHours.trim().isEmpty()) {
+            this.officeHours = officeHours;
+        }
+    }
+
+    public List<String> getCoursesTaught() {
+        return new ArrayList<>(coursesTaught);
+    }
 
     public void addCourse(String courseCode) {
-        if (!coursesTaught.contains(courseCode)) coursesTaught.add(courseCode);
+        if (courseCode != null && !courseCode.trim().isEmpty()) {
+            if (!coursesTaught.contains(courseCode)) {
+                coursesTaught.add(courseCode);
+            }
+        }
     }
 
     public boolean removeCourse(String courseCode) {
@@ -48,16 +75,21 @@ public class Instructor extends User implements Serializable {
         System.out.println("Email         : " + getEmail());
         System.out.println("Department    : " + department);
         System.out.println("Office Hours  : " + officeHours);
-        System.out.println("Courses Taught: " + coursesTaught.size());
+        System.out.println("Courses Taught: " + coursesTaught);
         System.out.println("============================================\n");
     }
 
     @Override
-    public String getRole() { return "INSTRUCTOR"; }
+    public String getRole() {
+        return "INSTRUCTOR";
+    }
 
     @Override
     public String toString() {
-        return "Instructor{instructorId='" + instructorId + "', fullName='" + getFullName() +
-               "', department='" + department + "'}";
+        return "Instructor{" +
+                "instructorId='" + instructorId + '\'' +
+                ", fullName='" + getFullName() + '\'' +
+                ", department='" + department + '\'' +
+                '}';
     }
 }
