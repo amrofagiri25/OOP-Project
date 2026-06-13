@@ -1,11 +1,5 @@
 package com.university.models;
 
-/**
- * Abstract base class for all users in the system.
- * Demonstrates INHERITANCE and ABSTRACTION.
- * 
- * TODO: Students should extend this class to create Student, Instructor, and Admin classes.
- */
 public abstract class User {
     private String userId;
     private String username;
@@ -14,19 +8,21 @@ public abstract class User {
     private String fullName;
 
     public User(String userId, String username, String password, String email, String fullName) {
-        this.userId = userId;
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.fullName = fullName;
+        setUserId(userId);
+        setUsername(username);
+        setPassword(password);
+        setEmail(email);
+        setFullName(fullName);
     }
 
-    // Getters and setters (ENCAPSULATION)
     public String getUserId() {
         return userId;
     }
 
     public void setUserId(String userId) {
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("User ID cannot be empty.");
+        }
         this.userId = userId;
     }
 
@@ -35,6 +31,9 @@ public abstract class User {
     }
 
     public void setUsername(String username) {
+        if (username == null || username.trim().isEmpty()) {
+            throw new IllegalArgumentException("Username cannot be empty.");
+        }
         this.username = username;
     }
 
@@ -43,6 +42,9 @@ public abstract class User {
     }
 
     public void setPassword(String password) {
+        if (password == null || password.trim().isEmpty()) {
+            throw new IllegalArgumentException("Password cannot be empty.");
+        }
         this.password = password;
     }
 
@@ -51,6 +53,12 @@ public abstract class User {
     }
 
     public void setEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Email cannot be empty.");
+        }
+        if (!email.contains("@")) {
+            throw new IllegalArgumentException("Email must contain @.");
+        }
         this.email = email;
     }
 
@@ -59,19 +67,14 @@ public abstract class User {
     }
 
     public void setFullName(String fullName) {
+        if (fullName == null || fullName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Full name cannot be empty.");
+        }
         this.fullName = fullName;
     }
 
-    /**
-     * Abstract method to display user information.
-     * Each subclass must implement this method differently (POLYMORPHISM).
-     */
     public abstract void displayInfo();
 
-    /**
-     * Abstract method to get user role.
-     * @return The role of the user (e.g., "STUDENT", "INSTRUCTOR", "ADMIN")
-     */
     public abstract String getRole();
 
     @Override
@@ -81,6 +84,7 @@ public abstract class User {
                 ", username='" + username + '\'' +
                 ", email='" + email + '\'' +
                 ", fullName='" + fullName + '\'' +
+                ", role='" + getRole() + '\'' +
                 '}';
     }
 }
